@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Journey — From Beginner to Production AI Engineer
+
+An interactive, fully static web application for learning AI/ML concepts from absolute beginner to production-level system design. Built with Next.js, TypeScript, Tailwind CSS, ShadCN UI, TensorFlow.js, Recharts, and Mermaid.js.
+
+**No backend. No database. No APIs. Runs entirely in your browser.**
+
+## Features
+
+- **10 Learning Modules**: Beginner, ML, Deep Learning, NLP, Computer Vision, Recommendations, LLMs, Data Engineering, MLOps, Production AI
+- **Interactive Demos**: Linear Regression with TensorFlow.js (more coming)
+- **Production AI Simulator**: Configure problem type, dataset size, and deployment style to generate architecture diagrams
+- **Progress Tracking**: localStorage-based completion tracking and quiz scores
+- **Dark/Light Mode**: System-aware theme toggle
+- **Fully Static**: Deploys to any static hosting (Vercel, Netlify, GitHub Pages)
+
+## Tech Stack
+
+| Technology | Purpose |
+|-----------|---------|
+| Next.js 16 | Static site generation (App Router, `output: 'export'`) |
+| TypeScript | Type safety |
+| Tailwind CSS v4 | Styling |
+| ShadCN UI | Component library |
+| TensorFlow.js | In-browser ML demos |
+| Recharts | Charts and data visualization |
+| Mermaid.js | Architecture diagrams |
+| next-themes | Dark/light mode |
+| localStorage | Progress persistence |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for static export
+npm run build
+
+# Preview the static build
+npx serve out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push to GitHub
+2. Import project on [vercel.com](https://vercel.com)
+3. Framework will be auto-detected as Next.js
+4. Build command: `npm run build`
+5. Output directory: `out`
 
-## Learn More
+### Netlify
 
-To learn more about Next.js, take a look at the following resources:
+1. Push to GitHub
+2. Import project on [netlify.com](https://netlify.com)
+3. Build command: `npm run build`
+4. Publish directory: `out`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Any Static Host
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+# Upload the `out/` directory to your hosting provider
+```
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Dashboard
+│   ├── modules/           # Module and topic pages
+│   ├── demos/             # Interactive demo pages
+│   └── simulation/        # Production AI simulator
+├── components/
+│   ├── ui/                # ShadCN UI components
+│   ├── layout/            # Header, footer, nav
+│   ├── dashboard/         # Dashboard components
+│   ├── topic/             # Topic section components
+│   ├── demos/             # Demo components (TF.js)
+│   ├── simulation/        # Simulation components
+│   ├── charts/            # Recharts wrappers
+│   └── shared/            # Mermaid renderer, code block
+├── data/                  # Module definitions, topic content
+├── hooks/                 # localStorage, progress, quiz hooks
+├── lib/                   # Utilities
+├── providers/             # Theme and progress providers
+└── types/                 # TypeScript type definitions
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Current Status (MVP)
+
+- [x] Dashboard with progress tracking
+- [x] Beginner module (Python Basics + Statistics for ML)
+- [x] All 8 topic section types (explanation, example, diagram, code, exercise, quiz, use case, completion)
+- [x] Linear Regression interactive demo (TensorFlow.js)
+- [x] Demo gallery
+- [x] Production AI Simulation mode
+- [x] Dark/light mode
+- [x] Static export verified
+- [ ] Remaining 9 modules (content)
+- [ ] 8 more interactive demos
+
+## License
+
+MIT
